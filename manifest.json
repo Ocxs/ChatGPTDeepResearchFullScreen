@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT DeepResearch Full Screen",
+  "version": "1.0.0",
+  "description": "Make DeepResearch output full-screen, structured, with persistent TOC and one-click PDF/HTML export.",
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

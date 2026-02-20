@@ -1,0 +1,149 @@
+html.cdrfs-root,
+body.cdrfs-root {
+  --cdrfs-toc-width: 320px;
+  --cdrfs-gap: 32px;
+}
+
+body.cdrfs-root main {
+  max-width: none !important;
+}
+
+body.cdrfs-root main article,
+body.cdrfs-root main .prose {
+  max-width: min(1200px, calc(100vw - var(--cdrfs-toc-width) - var(--cdrfs-gap) - 120px)) !important;
+  margin-left: calc(var(--cdrfs-toc-width) + var(--cdrfs-gap)) !important;
+  margin-right: 48px !important;
+  line-height: 1.75;
+}
+
+body.cdrfs-root h1,
+body.cdrfs-root h2,
+body.cdrfs-root h3 {
+  scroll-margin-top: 100px;
+}
+
+#cdrfs-toc {
+  position: fixed;
+  top: 72px;
+  left: 56px;
+  width: var(--cdrfs-toc-width);
+  max-height: calc(100vh - 140px);
+  overflow: auto;
+  background: color-mix(in srgb, #fff 90%, transparent);
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 16px;
+  z-index: 99;
+}
+
+#cdrfs-toc h2 {
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+
+#cdrfs-toc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#cdrfs-toc li {
+  margin: 4px 0;
+}
+
+#cdrfs-toc li.lvl-h2 {
+  padding-left: 14px;
+}
+
+#cdrfs-toc li.lvl-h3 {
+  padding-left: 28px;
+}
+
+#cdrfs-toc a {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  text-decoration: none;
+  color: #6b7280;
+}
+
+#cdrfs-toc a.active {
+  color: #111827;
+  font-weight: 600;
+}
+
+#cdrfs-toolbar {
+  position: fixed;
+  top: 18px;
+  right: 24px;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 8px 10px;
+  backdrop-filter: blur(4px);
+}
+
+#cdrfs-toolbar span {
+  font-size: 12px;
+  color: #4b5563;
+  margin-right: 4px;
+}
+
+#cdrfs-toolbar button {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  border-radius: 8px;
+  font-size: 12px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+#cdrfs-toolbar button:hover {
+  background: #f9fafb;
+}
+
+.cdrfs-table-wrap {
+  overflow: visible;
+}
+
+table.cdrfs-table {
+  width: 100% !important;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+table.cdrfs-table th,
+table.cdrfs-table td {
+  word-break: break-word;
+  vertical-align: top;
+}
+
+@media (max-width: 1200px) {
+  #cdrfs-toc {
+    left: 20px;
+    width: 250px;
+  }
+
+  body.cdrfs-root main article,
+  body.cdrfs-root main .prose {
+    margin-left: calc(250px + 24px) !important;
+    margin-right: 20px !important;
+  }
+}
+
+@media print {
+  #cdrfs-toc,
+  #cdrfs-toolbar {
+    display: none !important;
+  }
+
+  body.cdrfs-root main article,
+  body.cdrfs-root main .prose {
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+}
